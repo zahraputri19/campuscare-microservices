@@ -13,8 +13,9 @@ flowchart LR
     RS --> MONGO[(MongoDB 7<br/>:27017)]
     RS -- Publish Event --> REDIS[(Redis Streams<br/>:6379)]
     REDIS -- Consume Event --> CS
+```
 
-    ## Fitur Utama
+## Fitur Utama
 
 * **API Gateway (`:8080`):** Single entry point, penerusan `X-Request-Id`, *Retry*, **Circuit Breaker** (`CLOSED` / `OPEN`), dan *Fallback* otomatis saat layanan `resolution-service` tidak tersedia.
 * **RBAC (Role-Based Access Control):**
@@ -35,3 +36,31 @@ flowchart LR
 
 ```powershell
 docker compose up --build -d
+```
+
+* **Frontend:** `http://localhost:5173`
+* **API Gateway Health & Circuit Breaker:** `http://localhost:8080/health`
+
+## Dokumentasi & Hasil Pengujian
+
+### 1. Seluruh Container Aktif (`docker compose ps`)
+![Docker Compose PS](docs/screenshots/01-docker-ps.png)
+
+### 2. Halaman Login
+![Halaman Login](docs/screenshots/02-login.png)
+
+### 3. Dashboard Mahasiswa & Pengaduan Baru
+![Dashboard Mahasiswa](docs/screenshots/03-dashboard-mahasiswa.png)
+
+### 4. Validasi Negatif (State Machine Ditolak)
+![Validasi Ditolak](docs/screenshots/04-validasi-ditolak.png)
+
+### 5. Alur Normal & Riwayat Tanggapan Selesai (Redis Streams)
+![Riwayat Selesai](docs/screenshots/05-riwayat-selesai.png)
+
+### 6. Simulasi Kegagalan (Fallback UI & Circuit Breaker OPEN)
+![Fallback UI](docs/screenshots/06-fallback-ui.png)
+![Circuit Breaker OPEN](docs/screenshots/06b-circuit-breaker-open.png)
+
+### 7. Structured JSON Logging (`api-gateway`)
+![Structured JSON Log](docs/screenshots/07-log-json.png)
