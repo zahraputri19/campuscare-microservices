@@ -7,6 +7,7 @@ const pool = mysql.createPool({
   user: process.env.MYSQL_USER || 'campus_user',
   password: process.env.MYSQL_PASSWORD || 'campus_pass',
   database: process.env.MYSQL_DATABASE || 'complaint_db',
+  allowPublicKeyRetrieval: true,
   waitForConnections: true,
   connectionLimit: 10,
 });
@@ -37,4 +38,4 @@ async function initDb(retries = 10, delayMs = 3000) {
   }
 }
 
-module.exports = { pool, initDb };
+module.exports = { pool, initDb };  
